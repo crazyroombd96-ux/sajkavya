@@ -215,10 +215,6 @@
                             <i class="fa-solid fa-phone text-roseGold"></i>
                             <span>01767392054</span>
                         </li>
-                        <li class="flex items-center gap-3">
-                            <i class="fa-brands fa-whatsapp text-roseGold"></i>
-                            <span>WhatsApp: 01767392054</span>
-                        </li>
                     </ul>
                 </div>
             </div>
@@ -237,15 +233,17 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, doc, addDoc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, addDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // =========================================================================
-        // আপনার তথ্য এখানে সেট করা আছে:
+        // আপনার তথ্য ও অটো অর্ডার নোটিফিকেশন সেটিংস:
+        // কাস্টমার অর্ডার দিলে কোনো বাড়তি ক্লিক ছাড়াই ব্যাকগ্রাউন্ড থেকে আপনার
+        // অ্যাডমিন প্যানেলে, Firebase-এ এবং নিচের ইমেইলে অটোমেটিক অর্ডার পৌঁছে যাবে।
         // =========================================================================
-        const ADMIN_WHATSAPP_NUMBER = "8801767392054";
+        const ADMIN_PHONE_NUMBER = "01767392054";
         const ADMIN_SECRET_PASSWORD = "sajkavya2026";
+        const AUTO_ORDER_NOTIFY_EMAIL = "crazyroombd96@gmail.com";
 
-        // আপনার Firebase কনফিগ থাকলে নিচে বসাতে পারেন
         const MY_OWN_FIREBASE_CONFIG = {
             apiKey: "YOUR_API_KEY",
             authDomain: "YOUR_PROJECT.firebaseapp.com",
@@ -262,7 +260,6 @@
         let isFirebaseReady = false;
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'sajkavya-store';
 
-        // Initialize Firebase safely with try/catch
         try {
             let activeConfig = null;
             if (typeof __firebase_config !== 'undefined' && __firebase_config) {
@@ -278,10 +275,9 @@
                 isFirebaseReady = true;
             }
         } catch (error) {
-            console.warn("Firebase initialization skipped or failed:", error);
+            console.warn("Firebase initialization skipped:", error);
         }
 
-        // Default starter products (includes BOGO offer item)
         const defaultProducts = [
             {
                 id: 'prod-1',
@@ -338,10 +334,23 @@
                 isBestSeller: false,
                 image: 'https://images.unsplash.com/photo-1570194065650-d99fb4b8ccb0?auto=format&fit=crop&w=600&q=80',
                 description: 'রাতের বেলা ত্বকের রিপেয়ার এবং ডিপ হাইড্রেশনের জন্য পদ্মফুলের নির্যাস সমৃদ্ধ নাইট মাস্ক।'
+            },
+            {
+                id: 'prod-pearl-bogo',
+                name: 'Pearl Natural Whitening & Anti-Aging Cream (Buy 1 Get 1 Free)',
+                bnName: 'Pearl Natural Whitening & Anti-Aging Cream (Buy 1 Get 1 Free)',
+                category: 'Skincare',
+                price: 450,
+                originalPrice: 900,
+                stock: 50,
+                badge: 'BOGO Offer',
+                isNew: true,
+                isBestSeller: true,
+                image: 'https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=600&q=80',
+                description: 'Pearl Natural Whitening & Anti-Aging Cream-এর সাথে চলছে BUY 1 GET 1 FREE OFFER! 🎁 ✨ ১টি কিনলেই পাচ্ছেন ১টি একদম ফ্রি। অর্থাৎ একটির দামেই ২টি Cream! 😍 ✅ 100% Authentic Original Product 🚚 সারা বাংলাদেশে হোম ডেলিভারি 💵 Cash on Delivery সুবিধা।'
             }
         ];
 
-        // Load locally saved products & orders if Firebase is not active
         function loadLocalData() {
             try {
                 const savedProds = localStorage.getItem('sajkavya_products');
@@ -364,7 +373,6 @@
 
         const initialData = loadLocalData();
 
-        // Central application state
         window.state = {
             currentView: 'home',
             products: initialData.products,
@@ -377,7 +385,6 @@
             isAdminAuthenticated: false
         };
 
-        // Initialize Firebase sync if ready
         async function initFirebaseSync() {
             if (!isFirebaseReady) return;
             try {
@@ -430,31 +437,39 @@
             });
         }
 
-        // Send formatted order details to WhatsApp
-        window.sendOrderToAdminWhatsApp = function(order) {
-            if (!order) return;
-            const itemsText = (order.items || [])
+        // Send automatic background order notification without redirecting customer
+        async function sendAutoOrderNotification(order) {
+            if (!order || !AUTO_ORDER_NOTIFY_EMAIL) return;
+            const itemsSummary = (order.items || [])
                 .map((item, i) => `${i + 1}. ${item.name} (${item.qty}টি) - ৳${item.price * item.qty}`)
-                .join('\n');
+                .join(' | ');
 
-            const message = `*🛍️ নতুন অর্ডার - SajKavya (সাজকাব্য)*\n` +
-                `━━━━━━━━━━━━━━━━━━\n` +
-                `*অর্ডার আইডি:* ${order.orderNumber}\n` +
-                `*গ্রাহকের নাম:* ${order.customerName}\n` +
-                `*মোবাইল:* ${order.phone}\n` +
-                `*এরিয়া:* ${order.deliveryArea}\n` +
-                `*ঠিকানা:* ${order.address}, ${order.district}\n` +
-                (order.note ? `*নোট:* ${order.note}\n` : '') +
-                `━━━━━━━━━━━━━━━━━━\n` +
-                `*অর্ডারকৃত পণ্যসমূহ:*\n${itemsText}\n` +
-                `━━━━━━━━━━━━━━━━━━\n` +
-                `*ডেলিভারি চার্জ:* ৳${order.deliveryCharge}\n` +
-                `*সর্বমোট বিল (COD):* *৳${order.totalAmount}*`;
+            try {
+                await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(AUTO_ORDER_NOTIFY_EMAIL)}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        _subject: `নতুন অর্ডার (${order.orderNumber}) - SajKavya`,
+                        Order_ID: order.orderNumber,
+                        Customer_Name: order.customerName,
+                        Phone: order.phone,
+                        Delivery_Area: order.deliveryArea,
+                        District: order.district,
+                        Address: order.address,
+                        Note: order.note || 'None',
+                        Items: itemsSummary,
+                        Delivery_Charge: `৳${order.deliveryCharge}`,
+                        Total_Amount: `৳${order.totalAmount}`
+                    })
+                });
+            } catch (err) {
+                console.warn("Background notification skipped:", err);
+            }
+        }
 
-            window.open(`https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
-        };
-
-        // Toast notification (never uses alert)
         window.showToast = function(message, isError = false) {
             const toast = document.getElementById('toastNotification');
             const msgEl = document.getElementById('toastMessage');
@@ -732,16 +747,15 @@
                     <div class="max-w-xl mx-auto px-4 py-16 text-center space-y-6 bg-white my-10 rounded-3xl border border-blushPink shadow-lg">
                         <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl"><i class="fa-solid fa-check"></i></div>
                         <h1 class="font-luxury text-3xl font-bold">ধন্যবাদ, ${order.customerName}!</h1>
-                        <p class="text-sm text-gray-600">আপনার অর্ডার নম্বর: <strong class="text-roseGold">${order.orderNumber}</strong> | মোট বিল: <strong>৳${order.totalAmount}</strong></p>
-                        <button onclick="window.sendOrderToAdminWhatsApp(window.state.lastConfirmedOrder)" class="w-full py-3.5 rounded-full bg-emerald-600 text-white font-bold shadow">
-                            <i class="fa-brands fa-whatsapp mr-1"></i> WhatsApp-এ অর্ডার কপি পাঠান
-                        </button>
+                        <p class="text-sm text-gray-600">আপনার অর্ডারটি সফলভাবে গ্রহণ করা হয়েছে এবং অটোমেটিক আমাদের সিস্টেমে পৌঁছে গেছে।</p>
+                        <p class="text-sm text-gray-700">অর্ডার নম্বর: <strong class="text-roseGold">${order.orderNumber}</strong> | মোট বিল: <strong>৳${order.totalAmount}</strong></p>
+                        <button onclick="navigateTo('shop')" class="px-8 py-3.5 rounded-full rose-gradient text-white font-bold shadow">আরও কেনাকাটা করুন</button>
                     </div>
                 `;
             } else if (window.state.currentView === 'about') {
                 container.innerHTML = `<div class="max-w-4xl mx-auto px-4 py-16 text-center space-y-4"><h1 class="font-luxury text-4xl font-bold">SajKavya (সাজকাব্য) সম্পর্কে</h1><p class="text-gray-600">সাজকাব্য একটি ১০০% অনলাইন কসমেটিকস ও স্কিনকেয়ার ব্র্যান্ড—সারা দেশে হোম ডেলিভারির মাধ্যমে আমরা সেরা পণ্য পৌঁছে দিই।</p></div>`;
             } else if (window.state.currentView === 'contact') {
-                container.innerHTML = `<div class="max-w-4xl mx-auto px-4 py-16 text-center space-y-4"><h1 class="font-luxury text-4xl font-bold">যোগাযোগ করুন</h1><p class="text-gray-600">আমাদের কোনো ফিজিক্যাল দোকান নেই—এটি সম্পূর্ণ অনলাইন শপ।<br>WhatsApp / ফোন: <strong>01767392054</strong></p></div>`;
+                container.innerHTML = `<div class="max-w-4xl mx-auto px-4 py-16 text-center space-y-4"><h1 class="font-luxury text-4xl font-bold">যোগাযোগ করুন</h1><p class="text-gray-600">আমাদের কোনো ফিজিক্যাল দোকান নেই—এটি সম্পূর্ণ অনলাইন শপ।<br>হটলাইন: <strong>${ADMIN_PHONE_NUMBER}</strong></p></div>`;
             } else if (window.state.currentView === 'admin') {
                 renderAdminPanel(container);
             }
@@ -776,11 +790,13 @@
                     saveLocalData();
                 }
 
+                // Automatically notify admin in the background without forcing customer to open another app
+                sendAutoOrderNotification(newOrder);
+
                 window.state.lastConfirmedOrder = newOrder;
                 window.state.cart = [];
                 updateCartBadge();
                 navigateTo('confirmation');
-                setTimeout(() => window.sendOrderToAdminWhatsApp(newOrder), 600);
             } catch (err) {
                 console.error("Order error:", err);
                 showToast('অর্ডার সম্পন্ন করতে সমস্যা হয়েছে।', true);
@@ -840,7 +856,6 @@
             }
         };
 
-        // Compress image from gallery/file input so it loads fast and saves cleanly
         window.handleGalleryImageUpload = function(event) {
             const file = event.target.files[0];
             if (!file) return;
