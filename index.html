@@ -3,666 +3,424 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SajKavya - সাজকাব্য | আপনার সৌন্দর্যের বিশ্বস্ত ঠিকানা</title>
+  <title>SajKavya - সাজকাব্য</title>
   <style>
-    * {
-      box-sizing: border-box;
+    body {
+      font-family: Arial, sans-serif;
       margin: 0;
       padding: 0;
-    }
-
-    body {
-      font-family: 'Segoe UI', Arial, sans-serif;
-      background-color: #fcf4f6;
+      background: #fff5f8;
       color: #222;
-      line-height: 1.5;
     }
-
-    .hero {
-      position: relative;
-      background: linear-gradient(135deg, #c92a5d, #880e4f);
-      color: #ffffff;
+    header {
+      background: #9e1b52;
+      color: #fff;
+      padding: 24px 16px;
       text-align: center;
-      padding: 36px 16px 32px;
+      position: relative;
     }
-
-    .menu-wrapper {
+    .menu-btn {
       position: absolute;
       top: 14px;
-      right: 16px;
-      z-index: 500;
-    }
-
-    .three-dot-btn {
-      background: rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      font-size: 22px;
+      right: 14px;
+      background: #fff;
+      color: #9e1b52;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 16px;
       font-weight: bold;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      -webkit-tap-highlight-color: transparent;
     }
-
-    .three-dot-btn:hover,
-    .three-dot-btn:active {
-      background: rgba(255, 255, 255, 0.35);
-    }
-
-    .notif-badge {
-      display: none;
-      position: absolute;
-      top: -4px;
-      right: -4px;
-      background: #ff1744;
+    .badge {
+      background: red;
       color: #fff;
-      font-size: 11px;
-      font-weight: bold;
-      min-width: 19px;
-      height: 19px;
-      padding: 0 4px;
-      border-radius: 10px;
-      align-items: center;
-      justify-content: center;
-      border: 2px solid #880e4f;
+      border-radius: 50%;
+      padding: 2px 6px;
+      font-size: 12px;
+      margin-left: 4px;
+      display: none;
     }
-
-    .dropdown-menu {
+    .menu-box {
       display: none;
       position: absolute;
-      right: 0;
-      top: 46px;
-      background: #ffffff;
-      min-width: 195px;
+      top: 54px;
+      right: 14px;
+      background: #fff;
+      color: #222;
       border-radius: 8px;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
       overflow: hidden;
-      z-index: 600;
-      text-align: left;
+      z-index: 999;
     }
-
-    .dropdown-menu.show {
+    .menu-box button {
       display: block;
-    }
-
-    .dropdown-menu button {
       width: 100%;
-      padding: 13px 15px;
-      background: #ffffff;
+      padding: 12px 18px;
       border: none;
-      border-bottom: 1px solid #f4e4ea;
+      background: #fff;
       text-align: left;
       font-size: 14px;
-      font-weight: 600;
-      color: #222;
       cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
     }
-
-    .dropdown-menu button:last-child {
-      border-bottom: none;
+    .menu-box button:hover {
+      background: #ffe3ec;
     }
-
-    .dropdown-menu button:hover {
-      background: #fce4ec;
-      color: #880e4f;
+    .wrap {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 0 14px;
     }
-
-    .hero h1 {
-      font-size: 28px;
-      margin-bottom: 6px;
-    }
-
-    .hero p {
-      font-size: 15px;
-      opacity: 0.96;
-      margin-bottom: 4px;
-    }
-
-    .container {
-      max-width: 960px;
-      margin: 24px auto;
-      padding: 0 16px 40px;
-    }
-
-    .section-title {
-      font-size: 21px;
-      color: #880e4f;
-      margin-bottom: 18px;
-      text-align: center;
-    }
-
-    .empty-msg {
-      text-align: center;
-      background: #ffffff;
-      padding: 36px 20px;
-      border-radius: 10px;
-      border: 1px dashed #d8a7b8;
-      color: #666;
-      font-size: 15px;
-    }
-
-    .products-grid {
+    .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
+      gap: 15px;
     }
-
-    .product-card {
-      background: #ffffff;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid #f0dbe2;
-      box-shadow: 0 2px 8px rgba(136, 14, 79, 0.06);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .product-img-box {
-      width: 100%;
-      height: 200px;
-      background-color: #f8e6ec;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      color: #880e4f;
-      font-weight: bold;
-      padding: 10px;
+    .card {
+      background: #fff;
+      border: 1px solid #f0c9d8;
+      border-radius: 8px;
+      padding: 12px;
       text-align: center;
     }
-
-    .product-img-box img {
+    .card img {
       width: 100%;
-      height: 100%;
+      height: 170px;
       object-fit: cover;
+      border-radius: 6px;
+      background: #fce4ec;
     }
-
-    .product-info {
-      padding: 15px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .product-name {
+    .price {
+      color: #9e1b52;
+      font-weight: bold;
       font-size: 17px;
-      font-weight: bold;
-      margin-bottom: 6px;
-      color: #222;
+      margin: 8px 0;
     }
-
-    .current-price {
-      font-size: 18px;
-      font-weight: bold;
-      color: #880e4f;
-      margin-bottom: 12px;
-    }
-
-    .btn-primary {
-      display: block;
-      width: 100%;
-      padding: 10px 12px;
-      background-color: #880e4f;
-      color: #ffffff;
+    .btn {
+      background: #9e1b52;
+      color: #fff;
       border: none;
+      padding: 10px 14px;
       border-radius: 6px;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: bold;
       cursor: pointer;
+      width: 100%;
     }
-
-    .btn-primary:hover {
-      background-color: #6a0b3d;
-    }
-
-    .admin-panel {
+    #adminPanel {
       display: none;
-      background: #ffffff;
-      border: 1px solid #e0c2cd;
-      border-radius: 10px;
-      padding: 20px;
-      margin-top: 12px;
-    }
-
-    .admin-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #f0dbe2;
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .admin-header h2 {
-      color: #880e4f;
-      font-size: 20px;
-    }
-
-    .btn-close-admin {
-      background: #eceff1;
-      color: #222;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 6px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .admin-card {
-      background: #fcf4f6;
-      padding: 16px;
+      background: #fff;
+      padding: 18px;
       border-radius: 8px;
-      margin-bottom: 20px;
+      border: 1px solid #e5b8c9;
     }
-
-    .admin-card h3 {
-      color: #880e4f;
-      font-size: 16px;
-      margin-bottom: 12px;
+    .box {
+      background: #fff5f8;
+      padding: 14px;
+      border-radius: 8px;
+      margin-bottom: 16px;
     }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .input-field {
+    input {
       width: 100%;
-      padding: 10px 11px;
-      border: 1px solid #ccc;
-      border-radius: 6px;
-      font-size: 14px;
-      background: #fff;
-    }
-
-    .order-item {
-      background: #fff;
-      border: 1px solid #e6c6d1;
-      border-left: 4px solid #880e4f;
-      border-radius: 6px;
-      padding: 12px;
+      padding: 9px;
       margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .order-details p {
-      font-size: 14px;
-      margin-bottom: 3px;
-    }
-
-    .btn-done {
-      background: #2e7d32;
-      color: #fff;
-      border: none;
-      padding: 8px 12px;
-      border-radius: 5px;
-      font-size: 13px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .admin-product-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #fff;
-      padding: 9px 12px;
+      border: 1px solid #bbb;
       border-radius: 6px;
-      border: 1px solid #eee;
-      margin-bottom: 8px;
-      font-size: 14px;
-      gap: 10px;
+      box-sizing: border-box;
     }
-
-    .btn-delete {
-      background: #d32f2f;
-      color: #fff;
-      border: none;
-      padding: 6px 11px;
-      border-radius: 4px;
-      font-size: 12px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
     .modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.58);
+      background: rgba(0,0,0,0.6);
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 15px;
       z-index: 1000;
     }
-
-    .modal.show {
-      display: flex;
-    }
-
-    .modal-content {
-      background: #ffffff;
+    .modal-inner {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
       width: 100%;
-      max-width: 380px;
-      padding: 22px;
-      border-radius: 10px;
-      position: relative;
+      max-width: 360px;
     }
-
-    .close-modal {
-      position: absolute;
-      top: 10px;
-      right: 14px;
-      font-size: 24px;
-      cursor: pointer;
-      color: #555;
-      background: none;
-      border: none;
-    }
-
-    .modal-content h3 {
-      margin-bottom: 12px;
-      color: #880e4f;
-    }
-
-    .modal-content input {
-      width: 100%;
+    .order-card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-left: 4px solid #9e1b52;
       padding: 10px;
-      margin-bottom: 10px;
-      border: 1px solid #ccc;
       border-radius: 6px;
-      font-size: 14px;
+      margin-bottom: 10px;
     }
   </style>
 </head>
 <body>
 
-  <header class="hero">
-    <div class="menu-wrapper" id="menuWrapper">
-      <button class="three-dot-btn" id="threeDotBtn" type="button" aria-label="মেনু">
-        &#8942;
-        <span id="topNotifBadge" class="notif-badge">0</span>
-      </button>
-      <div id="dropdownMenu" class="dropdown-menu">
-        <button id="menuShopBtn" type="button">শপ (প্রোডাক্ট)</button>
-        <button id="menuAdminBtn" type="button">
-          <span>অ্যাডমিন প্যানেল</span>
-          <span id="menuNotifText" style="color:#d32f2f;font-weight:bold;"></span>
-        </button>
-      </div>
+  <header>
+    <button class="menu-btn" onclick="toggleMenu()">&#8942; <span id="notifCount" class="badge">0</span></button>
+    <div id="menuBox" class="menu-box">
+      <button onclick="openShop()">শপ দেখুন</button>
+      <button onclick="askPass()">অ্যাডমিন প্যানেল</button>
     </div>
-
     <h1>SajKavya - সাজকাব্য</h1>
     <p>আপনার সৌন্দর্যের বিশ্বস্ত ঠিকানা</p>
-    <p>সেরা বিউটি প্রোডাক্ট এখন সরাসরি অর্ডার করুন</p>
   </header>
 
-  <main class="container">
-    <div id="shopView">
-      <h2 class="section-title">আমাদের কালেকশন</h2>
-      <div id="emptyShopMsg" class="empty-msg">
-        বর্তমানে কোনো প্রোডাক্ট যুক্ত করা হয়নি। শীঘ্রই নতুন কালেকশন আসছে!
-      </div>
-      <section id="productsGrid" class="products-grid"></section>
+  <div class="wrap">
+    <div id="shopArea">
+      <h2 style="text-align:center;color:#9e1b52;">আমাদের কালেকশন</h2>
+      <p id="noProd" style="text-align:center;color:#666;">এখনো কোনো প্রোডাক্ট যোগ করা হয়নি।</p>
+      <div id="prodGrid" class="grid"></div>
     </div>
 
-    <section id="adminView" class="admin-panel">
-      <div class="admin-header">
-        <h2>অ্যাডমিন ড্যাশবোর্ড</h2>
-        <button class="btn-close-admin" id="backToShopBtn" type="button">দোকানে ফিরে যান</button>
+    <div id="adminArea">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h2 style="color:#9e1b52;margin:0;">অ্যাডমিন প্যানেল</h2>
+        <button onclick="openShop()" style="padding:7px 12px;cursor:pointer;">শপে ফিরুন</button>
       </div>
 
-      <div class="admin-card">
-        <h3>+ নতুন প্রোডাক্ট যোগ করুন</h3>
-        <div class="form-grid">
-          <input type="text" id="prodName" class="input-field" placeholder="প্রোডাক্টের নাম">
-          <input type="number" id="prodPrice" class="input-field" placeholder="দাম (শুধু সংখ্যা)">
-          <input type="text" id="prodImgUrl" class="input-field" placeholder="ছবির লিংক (ঐচ্ছিক)">
-          <input type="file" id="prodImgFile" class="input-field" accept="image/*">
-        </div>
-        <button class="btn-primary" id="saveProductBtn" type="button">প্রোডাক্ট সেভ করুন</button>
+      <div class="box">
+        <h3>নতুন প্রোডাক্ট যোগ করুন</h3>
+        <input type="text" id="pName" placeholder="প্রোডাক্টের নাম">
+        <input type="number" id="pPrice" placeholder="দাম (যেমন: 850)">
+        <input type="text" id="pImg" placeholder="ছবির লিংক (ঐচ্ছিক)">
+        <input type="file" id="pFile" accept="image/*">
+        <button class="btn" onclick="addProd()">প্রোডাক্ট যোগ করুন</button>
       </div>
 
-      <div class="admin-card">
-        <h3>নতুন অর্ডারসমূহ (<span id="orderCountLabel">0</span>)</h3>
-        <div id="ordersList">
-          <p style="font-size:14px;color:#666;">এখনো কোনো অর্ডার আসেনি।</p>
-        </div>
+      <div class="box">
+        <h3>অর্ডার নোটিফিকেশন (<span id="adminOrderNum">0</span>)</h3>
+        <div id="orderList">কোনো অর্ডার নেই।</div>
       </div>
 
-      <div class="admin-card" style="margin-bottom:0;">
-        <h3>দোকানের প্রোডাক্ট তালিকা</h3>
-        <div id="adminProductList">
-          <p style="font-size:14px;color:#666;">কোনো প্রোডাক্ট নেই।</p>
-        </div>
+      <div class="box">
+        <h3>বর্তমান প্রোডাক্ট</h3>
+        <div id="adminProdList">কোনো প্রোডাক্ট নেই।</div>
       </div>
-    </section>
-  </main>
-
-  <div id="authModal" class="modal">
-    <div class="modal-content">
-      <button class="close-modal" id="closeAuthBtn" type="button" aria-label="বন্ধ করুন">&times;</button>
-      <h3>অ্যাডমিন লগইন</h3>
-      <p style="font-size:13px;color:#555;margin-bottom:10px;">অ্যাডমিন প্যানেলে ঢুকতে পাসওয়ার্ড দিন:</p>
-      <input type="password" id="adminPassInput" placeholder="পাসওয়ার্ড লিখুন">
-      <button class="btn-primary" id="verifyAdminBtn" type="button">প্রবেশ করুন</button>
     </div>
   </div>
 
+  <!-- পাসওয়ার্ড মোডাল -->
+  <div id="passModal" class="modal">
+    <div class="modal-inner">
+      <h3 style="color:#9e1b52;margin-top:0;">অ্যাডমিন পাসওয়ার্ড</h3>
+      <input type="password" id="passInput" placeholder="পাসওয়ার্ড লিখুন">
+      <button class="btn" onclick="checkPass()">ঢুকুন</button>
+      <button onclick="closePass()" style="width:100%;margin-top:8px;padding:8px;cursor:pointer;">বাতিল</button>
+    </div>
+  </div>
+
+  <!-- অর্ডার মোডাল -->
   <div id="orderModal" class="modal">
-    <div class="modal-content">
-      <button class="close-modal" id="closeOrderBtn" type="button" aria-label="বন্ধ করুন">&times;</button>
-      <h3>অর্ডার কনফার্ম করুন</h3>
-      <p id="selectedProdText" style="margin-bottom:12px;font-weight:bold;color:#880e4f;"></p>
-      <input type="text" id="custName" placeholder="আপনার নাম">
-      <input type="tel" id="custPhone" placeholder="মোবাইল নম্বর">
-      <input type="text" id="custAddress" placeholder="সম্পূর্ণ ঠিকানা">
-      <button class="btn-primary" id="confirmOrderBtn" type="button">অর্ডার নিশ্চিত করুন</button>
+    <div class="modal-inner">
+      <h3 style="color:#9e1b52;margin-top:0;">অর্ডার করুন</h3>
+      <p id="ordProdTitle" style="font-weight:bold;"></p>
+      <input type="text" id="cName" placeholder="আপনার নাম">
+      <input type="tel" id="cPhone" placeholder="মোবাইল নম্বর">
+      <input type="text" id="cAddr" placeholder="সম্পূর্ণ ঠিকানা">
+      <button class="btn" onclick="saveOrder()">অর্ডার নিশ্চিত করুন</button>
+      <button onclick="closeOrder()" style="width:100%;margin-top:8px;padding:8px;cursor:pointer;">বন্ধ করুন</button>
     </div>
   </div>
 
   <script>
-    (function () {
-      const ADMIN_PASS = "sajkavya2026";
-      let isAdminLoggedIn = false;
-      let selectedProduct = null;
+    var PASS = "sajkavya2026";
+    var products = JSON.parse(localStorage.getItem("sk_prods") || "[]");
+    var orders = JSON.parse(localStorage.getItem("sk_ords") || "[]");
+    var currentProd = null;
 
-      let products = JSON.parse(localStorage.getItem("sajkavya_products") || "[]");
-      let orders = JSON.parse(localStorage.getItem("sajkavya_orders") || "[]");
+    function saveAll() {
+      localStorage.setItem("sk_prods", JSON.stringify(products));
+      localStorage.setItem("sk_ords", JSON.stringify(orders));
+    }
 
-      const menuWrapper = document.getElementById("menuWrapper");
-      const threeDotBtn = document.getElementById("threeDotBtn");
-      const dropdownMenu = document.getElementById("dropdownMenu");
-      const menuShopBtn = document.getElementById("menuShopBtn");
-      const menuAdminBtn = document.getElementById("menuAdminBtn");
-      const backToShopBtn = document.getElementById("backToShopBtn");
-      const saveProductBtn = document.getElementById("saveProductBtn");
-      const authModal = document.getElementById("authModal");
-      const closeAuthBtn = document.getElementById("closeAuthBtn");
-      const verifyAdminBtn = document.getElementById("verifyAdminBtn");
-      const orderModal = document.getElementById("orderModal");
-      const closeOrderBtn = document.getElementById("closeOrderBtn");
-      const confirmOrderBtn = document.getElementById("confirmOrderBtn");
+    function toggleMenu() {
+      var box = document.getElementById("menuBox");
+      box.style.display = (box.style.display === "block") ? "none" : "block";
+    }
 
-      function saveStorage() {
-        localStorage.setItem("sajkavya_products", JSON.stringify(products));
-        localStorage.setItem("sajkavya_orders", JSON.stringify(orders));
+    function askPass() {
+      document.getElementById("menuBox").style.display = "none";
+      document.getElementById("passInput").value = "";
+      document.getElementById("passModal").style.display = "flex";
+    }
+
+    function closePass() {
+      document.getElementById("passModal").style.display = "none";
+    }
+
+    function checkPass() {
+      var val = document.getElementById("passInput").value.trim();
+      if (val === PASS) {
+        closePass();
+        document.getElementById("shopArea").style.display = "none";
+        document.getElementById("adminArea").style.display = "block";
+        renderAdmin();
+      } else {
+        alert("পাসওয়ার্ড ভুল হয়েছে!");
+      }
+    }
+
+    function openShop() {
+      document.getElementById("menuBox").style.display = "none";
+      document.getElementById("adminArea").style.display = "none";
+      document.getElementById("shopArea").style.display = "block";
+      renderShop();
+    }
+
+    function addProd() {
+      var name = document.getElementById("pName").value.trim();
+      var price = document.getElementById("pPrice").value.trim();
+      var url = document.getElementById("pImg").value.trim();
+      var file = document.getElementById("pFile").files[0];
+
+      if (!name || !price) {
+        alert("নাম এবং দাম লিখুন।");
+        return;
       }
 
-      function closeDropdown() {
-        dropdownMenu.classList.remove("show");
+      if (file) {
+        var reader = new FileReader();
+        reader.onload = function(e) {
+          pushProd(name, price, e.target.result);
+        };
+        reader.readAsDataURL(file);
+      } else {
+        pushProd(name, price, url);
       }
+    }
 
-      threeDotBtn.addEventListener("click", function (e) {
-        e.stopPropagation();
-        dropdownMenu.classList.toggle("show");
+    function pushProd(name, price, img) {
+      products.push({ id: Date.now(), name: name, price: price, img: img });
+      saveAll();
+      document.getElementById("pName").value = "";
+      document.getElementById("pPrice").value = "";
+      document.getElementById("pImg").value = "";
+      document.getElementById("pFile").value = "";
+      renderAdmin();
+      renderShop();
+      alert("প্রোডাক্ট যোগ হয়েছে!");
+    }
+
+    function delProd(i) {
+      products.splice(i, 1);
+      saveAll();
+      renderAdmin();
+      renderShop();
+    }
+
+    function renderShop() {
+      var grid = document.getElementById("prodGrid");
+      var noProd = document.getElementById("noProd");
+      grid.innerHTML = "";
+      if (products.length === 0) {
+        noProd.style.display = "block";
+        return;
+      }
+      noProd.style.display = "none";
+      for (var i = 0; i < products.length; i++) {
+        var p = products[i];
+        var imgTag = p.img ? '<img src="' + p.img + '" alt="">' : '<div style="height:170px;background:#fce4ec;display:flex;align-items:center;justify-content:center;border-radius:6px;">ছবি নেই</div>';
+        grid.innerHTML +=
+          '<div class="card">' +
+            imgTag +
+            '<h3>' + p.name + '</h3>' +
+            '<div class="price">৳' + p.price + '</div>' +
+            '<button class="btn" onclick="startOrder(' + p.id + ')">অর্ডার করুন</button>' +
+          '</div>';
+      }
+    }
+
+    function startOrder(id) {
+      for (var i = 0; i < products.length; i++) {
+        if (products[i].id === id) {
+          currentProd = products[i];
+          break;
+        }
+      }
+      if (!currentProd) return;
+      document.getElementById("ordProdTitle").innerText = currentProd.name + " - ৳" + currentProd.price;
+      document.getElementById("orderModal").style.display = "flex";
+    }
+
+    function closeOrder() {
+      document.getElementById("orderModal").style.display = "none";
+    }
+
+    function saveOrder() {
+      var n = document.getElementById("cName").value.trim();
+      var ph = document.getElementById("cPhone").value.trim();
+      var ad = document.getElementById("cAddr").value.trim();
+      if (!n || !ph || !ad) {
+        alert("নাম, মোবাইল নম্বর এবং ঠিকানা দিন।");
+        return;
+      }
+      orders.unshift({
+        prod: currentProd.name,
+        price: currentProd.price,
+        name: n,
+        phone: ph,
+        addr: ad
       });
+      saveAll();
+      updateBadge();
+      document.getElementById("cName").value = "";
+      document.getElementById("cPhone").value = "";
+      document.getElementById("cAddr").value = "";
+      closeOrder();
+      alert("ধন্যবাদ " + n + "! আপনার অর্ডারটি নেওয়া হয়েছে।");
+    }
 
-      document.addEventListener("click", function (e) {
-        if (!menuWrapper.contains(e.target)) {
-          closeDropdown();
-        }
-      });
+    function updateBadge() {
+      var b = document.getElementById("notifCount");
+      document.getElementById("adminOrderNum").innerText = orders.length;
+      if (orders.length > 0) {
+        b.style.display = "inline-block";
+        b.innerText = orders.length;
+      } else {
+        b.style.display = "none";
+      }
+    }
 
-      function updateNotifications() {
-        const badge = document.getElementById("topNotifBadge");
-        const menuText = document.getElementById("menuNotifText");
-        const countLabel = document.getElementById("orderCountLabel");
-
-        countLabel.textContent = orders.length;
-
-        if (orders.length > 0) {
-          badge.style.display = "flex";
-          badge.textContent = orders.length;
-          menuText.textContent = "(" + orders.length + ")";
-        } else {
-          badge.style.display = "none";
-          menuText.textContent = "";
+    function renderAdmin() {
+      updateBadge();
+      var oList = document.getElementById("orderList");
+      if (orders.length === 0) {
+        oList.innerHTML = "কোনো অর্ডার নেই।";
+      } else {
+        oList.innerHTML = "";
+        for (var i = 0; i < orders.length; i++) {
+          var o = orders[i];
+          oList.innerHTML +=
+            '<div class="order-card">' +
+              '<div><b>প্রোডাক্ট:</b> ' + o.prod + ' (৳' + o.price + ')</div>' +
+              '<div><b>নাম:</b> ' + o.name + '</div>' +
+              '<div><b>ফোন:</b> ' + o.phone + '</div>' +
+              '<div><b>ঠিকানা:</b> ' + o.addr + '</div>' +
+              '<button onclick="doneOrder(' + i + ')" style="margin-top:8px;padding:5px 10px;cursor:pointer;">সম্পন্ন</button>' +
+            '</div>';
         }
       }
 
-      function renderShop() {
-        const grid = document.getElementById("productsGrid");
-        const emptyMsg = document.getElementById("emptyShopMsg");
-        grid.innerHTML = "";
-
-        if (products.length === 0) {
-          emptyMsg.style.display = "block";
-          return;
-        }
-
-        emptyMsg.style.display = "none";
-
-        products.forEach((p) => {
-          const card = document.createElement("div");
-          card.className = "product-card";
-
-          const imgContent = p.image
-            ? `<img src="${p.image}" alt="${p.name}">`
-            : `<span>${p.name}</span>`;
-
-          card.innerHTML = `
-            <div class="product-img-box">${imgContent}</div>
-            <div class="product-info">
-              <div>
-                <div class="product-name">${p.name}</div>
-                <div class="current-price">৳${p.price}</div>
-              </div>
-              <button class="btn-primary order-trigger-btn" data-id="${p.id}" type="button">অর্ডার করুন</button>
-            </div>
-          `;
-          grid.appendChild(card);
-        });
-
-        grid.querySelectorAll(".order-trigger-btn").forEach((btn) => {
-          btn.addEventListener("click", function () {
-            openOrderModal(Number(this.getAttribute("data-id")));
-          });
-        });
-      }
-
-      function renderAdminData() {
-        const ordersList = document.getElementById("ordersList");
-        const adminProdList = document.getElementById("adminProductList");
-
-        if (orders.length === 0) {
-          ordersList.innerHTML = `<p style="font-size:14px;color:#666;">এখনো কোনো অর্ডার আসেনি।</p>`;
-        } else {
-          ordersList.innerHTML = "";
-          orders.forEach((ord, index) => {
-            const div = document.createElement("div");
-            div.className = "order-item";
-            div.innerHTML = `
-              <div class="order-details">
-                <p><strong>প্রোডাক্ট:</strong> ${ord.productName} (৳${ord.price})</p>
-                <p><strong>নাম:</strong> ${ord.customerName}</p>
-                <p><strong>মোবাইল:</strong> ${ord.phone}</p>
-                <p><strong>ঠিকানা:</strong> ${ord.address}</p>
-                <p style="font-size:12px;color:#777;">সময়: ${ord.time}</p>
-              </div>
-              <button class="btn-done done-order-btn" data-index="${index}" type="button">ডেলিভারি সম্পন্ন</button>
-            `;
-            ordersList.appendChild(div);
-          });
-
-          ordersList.querySelectorAll(".done-order-btn").forEach((btn) => {
-            btn.addEventListener("click", function () {
-              completeOrder(Number(this.getAttribute("data-index")));
-            });
-          });
-        }
-
-        if (products.length === 0) {
-          adminProdList.innerHTML = `<p style="font-size:14px;color:#666;">কোনো প্রোডাক্ট নেই।</p>`;
-        } else {
-          adminProdList.innerHTML = "";
-          products.forEach((p, index) => {
-            const row = document.createElement("div");
-            row.className = "admin-product-row";
-            row.innerHTML = `
-              <span><strong>${p.name}</strong> — ৳${p.price}</span>
-              <button class="btn-delete del-prod-btn" data-index="${index}" type="button">মুছুন</button>
-            `;
-            adminProdList.appendChild(row);
-          });
-
-          adminProdList.querySelectorAll(".del-prod-btn").forEach((btn) => {
-            btn.addEventListener("click", function () {
-              deleteProduct(Number(this.getAttribute("data-index")));
-            });
-          });
+      var pList = document.getElementById("adminProdList");
+      if (products.length === 0) {
+        pList.innerHTML = "কোনো প্রোডাক্ট নেই।";
+      } else {
+        pList.innerHTML = "";
+        for (var j = 0; j < products.length; j++) {
+          var pr = products[j];
+          pList.innerHTML +=
+            '<div style="display:flex;justify-content:space-between;align-items:center;background:#fff;padding:8px;border-radius:6px;margin-bottom:6px;">' +
+              '<span><b>' + pr.name + '</b> - ৳' + pr.price + '</span>' +
+              '<button onclick="delProd(' + j + ')" style="background:red;color:#fff;border:none;padding:5px 10px;border-radius:4px;cursor:pointer;">মুছুন</button>' +
+            '</div>';
         }
       }
+    }
 
-      function showAdminPanel() {
-        document.getElementById("shopView").style.display = "none";
-        document.getElementById("adminView").style.display = "block";
-        renderAdminData();
-      }
-
-      function goShop() {
-        closeDropdown();
-        document.getElementById("adminView").style.display = "none";
-        document.getElementById("shopView").style.display = "block";
-        renderShop();
-      }
-
-      menuShopBtn.addEventListener("click", goShop);
-      backToShopBtn.addEventListener("click", goShop);
-
-      menuAdminBtn.addEventListener("click", function () {
-        closeDropdown();
-        if (isAdminLoggedIn) {
-          showAdminPanel();
-        } else {
-          document.getElementById("adminPassInput").value = "";
-          authModal.classList.add("show");
-        }
-      });
-
-      closeAuthBtn.addEventListener("click", function () {
-        authModal.classList.remove("show");
-      });
-
-      verifyAdminBtn.addEventListener("click", function () {
-        const pass = document.getElementById("adminPassInput").value.trim();
-        if (pass === ADMIN_PASS) {
-          isAdmin
+    renderShop();
+    updateBadge();
+  </script>
+</body>
+</html>
