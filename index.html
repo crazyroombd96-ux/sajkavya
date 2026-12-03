@@ -12,107 +12,181 @@
     }
 
     body {
-      font-family: Arial, sans-serif;
+      font-family: 'Segoe UI', Arial, sans-serif;
       background-color: #fcf4f6;
       color: #222;
       line-height: 1.5;
     }
 
+    /* হেডার ও থ্রি-ডট মেনু */
     .hero {
+      position: relative;
       background: linear-gradient(135deg, #c92a5d, #880e4f);
       color: #ffffff;
       text-align: center;
-      padding: 32px 16px;
+      padding: 36px 16px 32px;
+    }
+
+    .menu-wrapper {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+    }
+
+    .three-dot-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 22px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .three-dot-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .notif-badge {
+      display: none;
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: #ff1744;
+      color: #fff;
+      font-size: 11px;
+      font-weight: bold;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 10px;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #880e4f;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 44px;
+      background: #ffffff;
+      min-width: 185px;
+      border-radius: 8px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+      overflow: hidden;
+      z-index: 100;
+      text-align: left;
+    }
+
+    .dropdown-menu button {
+      width: 100%;
+      padding: 12px 14px;
+      background: none;
+      border: none;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .dropdown-menu button:hover {
+      background: #fce4ec;
+      color: #880e4f;
     }
 
     .hero h1 {
       font-size: 28px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .hero p {
-      font-size: 16px;
-      opacity: 0.95;
-      margin-bottom: 12px;
-    }
-
-    .nav-btns {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 16px;
-    }
-
-    .nav-btn {
-      background-color: #ffffff;
-      color: #880e4f;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 6px;
       font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
+      opacity: 0.95;
+      margin-bottom: 4px;
     }
 
+    /* মূল কন্টেইনার ও প্রোডাক্ট গ্রিড */
     .container {
-      max-width: 900px;
+      max-width: 960px;
       margin: 24px auto;
-      padding: 0 16px;
+      padding: 0 16px 40px;
     }
 
     .section-title {
-      font-size: 20px;
+      font-size: 21px;
       color: #880e4f;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       text-align: center;
+    }
+
+    .empty-msg {
+      text-align: center;
+      background: #ffffff;
+      padding: 36px 20px;
+      border-radius: 10px;
+      border: 1px dashed #d8a7b8;
+      color: #666;
+      font-size: 15px;
     }
 
     .products-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 16px;
+      gap: 18px;
     }
 
     .product-card {
       background: #ffffff;
-      border-radius: 8px;
+      border-radius: 10px;
       overflow: hidden;
       border: 1px solid #f0dbe2;
+      box-shadow: 0 2px 8px rgba(136, 14, 79, 0.06);
+      display: flex;
+      flex-direction: column;
     }
 
-    .product-img {
+    .product-img-box {
       width: 100%;
-      height: 180px;
+      height: 200px;
       background-color: #f8e6ec;
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
       color: #880e4f;
       font-weight: bold;
-      font-size: 18px;
-      padding: 12px;
-      text-align: center;
+    }
+
+    .product-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .product-info {
       padding: 15px;
-    }
-
-    .tag {
-      display: inline-block;
-      background-color: #fce4ec;
-      color: #880e4f;
-      font-size: 12px;
-      padding: 3px 8px;
-      border-radius: 4px;
-      margin-bottom: 8px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .product-name {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: bold;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
+      color: #222;
     }
 
     .current-price {
@@ -122,47 +196,141 @@
       margin-bottom: 12px;
     }
 
-    .btn-order {
+    .btn-primary {
       display: block;
       width: 100%;
       padding: 10px;
       background-color: #880e4f;
       color: #ffffff;
       border: none;
-      border-radius: 5px;
+      border-radius: 6px;
       font-size: 15px;
       font-weight: bold;
       cursor: pointer;
     }
 
-    .admin-box {
-      display: none;
-      margin-top: 24px;
-      background: #ffffff;
-      border: 1px solid #e0c2cd;
-      border-radius: 8px;
-      padding: 16px;
+    .btn-primary:hover {
+      background-color: #6a0b3d;
     }
 
-    .admin-box h3 {
+    /* অ্যাডমিন প্যানেল */
+    .admin-panel {
+      display: none;
+      background: #ffffff;
+      border: 1px solid #e0c2cd;
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #f0dbe2;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .admin-header h2 {
       color: #880e4f;
+      font-size: 20px;
+    }
+
+    .btn-close-admin {
+      background: #eee;
+      color: #333;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .admin-card {
+      background: #fcf4f6;
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .admin-card h3 {
+      color: #880e4f;
+      font-size: 16px;
       margin-bottom: 12px;
     }
 
-    .admin-row {
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    .order-item {
+      background: #fff;
+      border: 1px solid #e6c6d1;
+      border-left: 4px solid #880e4f;
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 10px;
       display: flex;
-      gap: 8px;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .admin-row input {
-      flex: 1;
-      min-width: 160px;
-      padding: 8px 10px;
-      border: 1px solid #ccc;
-      border-radius: 5px;
+    .order-details p {
+      font-size: 14px;
+      margin-bottom: 3px;
     }
 
+    .btn-done {
+      background: #2e7d32;
+      color: #fff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .admin-product-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid #eee;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .btn-delete {
+      background: #d32f2f;
+      color: #fff;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* পপ-আপ মোডাল */
     .modal {
       display: none;
       position: fixed;
@@ -171,14 +339,15 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
+      z-index: 200;
     }
 
     .modal-content {
       background: #ffffff;
       width: 100%;
       max-width: 380px;
-      padding: 20px;
-      border-radius: 8px;
+      padding: 22px;
+      border-radius: 10px;
       position: relative;
     }
 
@@ -186,9 +355,9 @@
       position: absolute;
       top: 10px;
       right: 14px;
-      font-size: 22px;
+      font-size: 24px;
       cursor: pointer;
-      color: #333;
+      color: #555;
     }
 
     .modal-content h3 {
@@ -198,144 +367,56 @@
 
     .modal-content input {
       width: 100%;
-      padding: 9px 10px;
+      padding: 10px;
       margin-bottom: 10px;
       border: 1px solid #ccc;
-      border-radius: 5px;
+      border-radius: 6px;
+      font-size: 14px;
     }
   </style>
 </head>
 <body>
 
+  <!-- হেডার অংশ -->
   <header class="hero">
+    <div class="menu-wrapper">
+      <button class="three-dot-btn" type="button" onclick="toggleDropdown()" aria-label="মেনু">
+        &#8942;
+        <span id="topNotifBadge" class="notif-badge">0</span>
+      </button>
+      <div id="dropdownMenu" class="dropdown-menu">
+        <button type="button" onclick="goShop()">শপ (প্রোডাক্ট)</button>
+        <button type="button" onclick="openAdminAuth()">
+          <span>অ্যাডমিন প্যানেল</span>
+          <span id="menuNotifText" style="color:#d32f2f;font-weight:bold;"></span>
+        </button>
+      </div>
+    </div>
+
     <h1>SajKavya - সাজকাব্য</h1>
     <p>আপনার সৌন্দর্যের বিশ্বস্ত ঠিকানা</p>
     <p>সেরা বিউটি প্রোডাক্ট এখন সরাসরি অর্ডার করুন</p>
-    <div class="nav-btns">
-      <button class="nav-btn" type="button" onclick="showShop()">শপ (প্রোডাক্ট)</button>
-      <button class="nav-btn" type="button" onclick="toggleAdmin()">অ্যাডমিন প্যানেল</button>
-    </div>
   </header>
 
   <main class="container">
-    <h2 class="section-title">আমাদের কালেকশন</h2>
-
-    <section id="shopSection" class="products-grid">
-      <div class="product-card">
-        <div class="product-img">রিলিফ ফেস ক্রিম</div>
-        <div class="product-info">
-          <span class="tag">বেস্ট সেলার</span>
-          <div class="product-name">রিলিফ ফেস ক্রিম</div>
-          <div class="current-price">৳১২৫০</div>
-          <button class="btn-order" type="button" onclick="openOrder('রিলিফ ফেস ক্রিম - ৳১২৫০')">অর্ডার করুন</button>
-        </div>
+    <!-- কাস্টমারদের শপ সেকশন -->
+    <div id="shopView">
+      <h2 class="section-title">আমাদের কালেকশন</h2>
+      <div id="emptyShopMsg" class="empty-msg">
+        বর্তমানে কোনো প্রোডাক্ট যুক্ত করা হয়নি। শীঘ্রই নতুন কালেকশন আসছে!
       </div>
-
-      <div class="product-card">
-        <div class="product-img">পিউরিফাইং ফেস ওয়াশ</div>
-        <div class="product-info">
-          <span class="tag">স্কিনকেয়ার</span>
-          <div class="product-name">পিউরিফাইং ফেস ওয়াশ</div>
-          <div class="current-price">৳৬৫০</div>
-          <button class="btn-order" type="button" onclick="openOrder('পিউরিফাইং ফেস ওয়াশ - ৳৬৫০')">অর্ডার করুন</button>
-        </div>
-      </div>
-
-      <div class="product-card">
-        <div class="product-img">ভেলভেট ম্যাট লিপস্টিক</div>
-        <div class="product-info">
-          <span class="tag">নতুন</span>
-          <div class="product-name">ভেলভেট ম্যাট লিপস্টিক</div>
-          <div class="current-price">৳৪৮০</div>
-          <button class="btn-order" type="button" onclick="openOrder('ভেলভেট ম্যাট লিপস্টিক - ৳৪৮০')">অর্ডার করুন</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="adminSection" class="admin-box">
-      <h3>নতুন প্রোডাক্ট যোগ করুন</h3>
-      <div class="admin-row">
-        <input type="text" id="newName" placeholder="প্রোডাক্টের নাম">
-        <input type="text" id="newPrice" placeholder="দাম (যেমন: ৳৮৫০)">
-        <button class="nav-btn" style="background:#880e4f;color:#fff;" type="button" onclick="addProduct()">যোগ করুন</button>
-      </div>
-    </section>
-  </main>
-
-  <div id="orderModal" class="modal">
-    <div class="modal-content">
-      <span class="close-modal" onclick="closeModal()">&times;</span>
-      <h3>অর্ডার কনফার্ম করুন</h3>
-      <p id="selectedProductText" style="margin-bottom:10px;font-weight:bold;"></p>
-      <input type="text" id="customerName" placeholder="আপনার নাম">
-      <input type="tel" id="customerPhone" placeholder="মোবাইল নম্বর">
-      <input type="text" id="customerAddress" placeholder="সম্পূর্ণ ঠিকানা">
-      <button class="btn-order" type="button" onclick="submitOrder()">অর্ডার নিশ্চিত করুন</button>
+      <section id="productsGrid" class="products-grid"></section>
     </div>
-  </div>
 
-  <script>
-    function showShop() {
-      document.getElementById("shopSection").style.display = "grid";
-      document.getElementById("adminSection").style.display = "none";
-    }
+    <!-- সুরক্ষিত অ্যাডমিন প্যানেল -->
+    <section id="adminView" class="admin-panel">
+      <div class="admin-header">
+        <h2>অ্যাডমিন ড্যাশবোর্ড</h2>
+        <button class="btn-close-admin" type="button" onclick="goShop()">দোকানে ফিরে যান</button>
+      </div>
 
-    function toggleAdmin() {
-      var admin = document.getElementById("adminSection");
-      admin.style.display = admin.style.display === "block" ? "none" : "block";
-    }
-
-    function addProduct() {
-      var name = document.getElementById("newName").value.trim();
-      var price = document.getElementById("newPrice").value.trim();
-      if (!name || !price) {
-        alert("প্রোডাক্টের নাম এবং দাম লিখুন।");
-        return;
-      }
-
-      var grid = document.getElementById("shopSection");
-      var card = document.createElement("div");
-      card.className = "product-card";
-      card.innerHTML =
-        '<div class="product-img">' + name + '</div>' +
-        '<div class="product-info">' +
-        '<span class="tag">নতুন</span>' +
-        '<div class="product-name">' + name + '</div>' +
-        '<div class="current-price">' + price + '</div>' +
-        '<button class="btn-order" type="button" onclick="openOrder(\'' + name + ' - ' + price + '\')">অর্ডার করুন</button>' +
-        '</div>';
-      grid.appendChild(card);
-
-      document.getElementById("newName").value = "";
-      document.getElementById("newPrice").value = "";
-      showShop();
-    }
-
-    function openOrder(productTitle) {
-      document.getElementById("selectedProductText").textContent = productTitle;
-      document.getElementById("orderModal").style.display = "flex";
-    }
-
-    function closeModal() {
-      document.getElementById("orderModal").style.display = "none";
-    }
-
-    function submitOrder() {
-      var name = document.getElementById("customerName").value.trim();
-      var phone = document.getElementById("customerPhone").value.trim();
-      var address = document.getElementById("customerAddress").value.trim();
-
-      if (!name || !phone || !address) {
-        alert("নাম, মোবাইল নম্বর এবং ঠিকানা পূরণ করুন।");
-        return;
-      }
-
-      alert("ধন্যবাদ " + name + "! আপনার অর্ডারটি গ্রহণ করা হয়েছে।");
-      document.getElementById("customerName").value = "";
-      document.getElementById("customerPhone").value = "";
-      document.getElementById("customerAddress").value = "";
-      closeModal();
-    }
-  </script>
-</body>
-</html>
+      <!-- ১. নতুন প্রোডাক্ট যোগ করার ফর্ম -->
+      <div class="admin-card">
+        <h3>+ নতুন প্রোডাক্ট যোগ করুন</h3>
+        <div class="form-grid">
+          <input type
