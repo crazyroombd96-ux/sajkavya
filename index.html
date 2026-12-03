@@ -1,20 +1,21 @@
+```html
 <!DOCTYPE html>
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SajKavya (সাজকাব্য) | Luxury Cosmetics & Skincare Bangladesh</title>
-    <meta name="description" content="SajKavya (সাজকাব্য) - বাংলাদেশের সেরা প্রিমিয়াম কসমেটিকস এবং স্কিনকেয়ার অনলাইন শপ।">
-    
+    <meta name="description" content="SajKavya (সাজকাব্য) - বাংলাদেশের সেরা অনলাইন প্রিমিয়াম কসমেটিকস এবং স্কিনকেয়ার শপ। Buy One Get One অফার ও সারা দেশে ক্যাশ অন ডেলিভারি।">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts: Hind Siliguri (Bengali) & Cormorant Garamond / Plus Jakarta Sans (English Luxury) -->
+
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome for Icons -->
+
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <script>
@@ -52,9 +53,9 @@
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: #FDF2F5; }
         ::-webkit-scrollbar-thumb { background: #B76E79; border-radius: 10px; }
-        .fade-in { animation: fadeIn 0.4s ease-in-out; }
+        .fade-in { animation: fadeIn 0.35s ease-in-out; }
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
+            from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
         .rose-gradient { background: linear-gradient(135deg, #B76E79 0%, #D4939D 100%); }
@@ -65,16 +66,18 @@
 
     <!-- Top Announcement Bar -->
     <div class="bg-luxuryBlack text-white text-xs sm:text-sm py-2 px-4 text-center tracking-wide">
-        <span class="text-blushPink font-semibold">✨ বিশেষ অফার:</span> ২,০০০ টাকার উপরে অর্ডারে সারা বাংলাদেশে <span class="underline text-roseGold font-bold">ফ্রি হোম ডেলিভারি!</span> | ক্যাশ অন ডেলিভারি সুবিধা
+        <span class="text-blushPink font-semibold">🔥 বিশেষ অফার:</span>
+        <span class="underline text-roseGold font-bold">Buy One Get One (BOGO)</span> চলছে! |
+        ২,০০০ টাকার উপরে অর্ডারে <span class="underline text-roseGold font-bold">ফ্রি ডেলিভারি</span>
     </div>
 
     <!-- Navigation Header -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-blushPink shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
-                
+
                 <!-- Mobile Menu Button -->
-                <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-luxuryBlack hover:bg-softPink">
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-luxuryBlack hover:bg-softPink" aria-label="মেনু">
                     <i class="fa-solid fa-bars text-xl"></i>
                 </button>
 
@@ -87,27 +90,27 @@
                         <h1 class="font-luxury text-2xl sm:text-3xl font-bold tracking-wider text-luxuryBlack leading-none">
                             Saj<span class="text-roseGold">Kavya</span>
                         </h1>
-                        <p class="text-[11px] font-bengali text-roseGold font-semibold tracking-widest">সাজকাব্য • লাক্সারি বিউটি</p>
+                        <p class="text-[11px] font-bengali text-roseGold font-semibold tracking-widest">সাজকাব্য • অনলাইন বিউটি শপ</p>
                     </div>
                 </div>
 
                 <!-- Desktop Navigation Links -->
                 <nav class="hidden md:flex space-x-8 items-center font-medium text-sm">
-                    <button onclick="navigateTo('home')" class="nav-link hover:text-roseGold transition">হোম (Home)</button>
-                    <button onclick="navigateTo('shop')" class="nav-link hover:text-roseGold transition">সব পণ্য (Shop)</button>
-                    <button onclick="navigateTo('about')" class="nav-link hover:text-roseGold transition">আমাদের সম্পর্কে</button>
-                    <button onclick="navigateTo('contact')" class="nav-link hover:text-roseGold transition">যোগাযোগ</button>
+                    <button onclick="navigateTo('home')" class="hover:text-roseGold transition">হোম (Home)</button>
+                    <button onclick="navigateTo('shop')" class="hover:text-roseGold transition">সব পণ্য (Shop)</button>
+                    <button onclick="navigateTo('about')" class="hover:text-roseGold transition">আমাদের সম্পর্কে</button>
+                    <button onclick="navigateTo('contact')" class="hover:text-roseGold transition">যোগাযোগ</button>
                     <button onclick="navigateTo('admin')" class="px-3 py-1.5 rounded-full bg-softPink text-roseGold border border-roseGold/30 hover:bg-roseGold hover:text-white transition text-xs font-semibold">
                         <i class="fa-solid fa-lock mr-1"></i> অ্যাডমিন প্যানেল
                     </button>
                 </nav>
 
-                <!-- Right Action Icons (Search & Cart) -->
+                <!-- Right Action Icons -->
                 <div class="flex items-center space-x-3 sm:space-x-5">
                     <button onclick="navigateTo('shop'); setTimeout(() => document.getElementById('searchInput')?.focus(), 100)" class="p-2.5 rounded-full hover:bg-softPink text-luxuryBlack transition" title="পণ্য খুঁজুন">
                         <i class="fa-solid fa-magnifying-glass text-lg"></i>
                     </button>
-                    
+
                     <button onclick="toggleCartDrawer()" class="relative p-2.5 rounded-full hover:bg-softPink text-luxuryBlack transition" title="শপিং কার্ট">
                         <i class="fa-solid fa-bag-shopping text-xl"></i>
                         <span id="cartBadge" class="absolute top-0 right-0 bg-roseGold text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
@@ -128,11 +131,11 @@
         </div>
     </header>
 
-    <!-- Main Dynamic Content Container -->
+    <!-- Main Dynamic Container -->
     <main id="appContainer" class="flex-grow"></main>
 
     <!-- Shopping Cart Slide-over Drawer -->
-    <div id="cartDrawerOverlay" onclick="toggleCartDrawer()" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    <div id="cartDrawerOverlay" onclick="toggleCartDrawer()" class="fixed inset-0 bg-black/50 z-50 hidden transition-opacity"></div>
     <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
         <div class="p-5 border-b border-blushPink flex justify-between items-center bg-softPink">
             <div class="flex items-center gap-2">
@@ -177,7 +180,7 @@
                         <span class="font-luxury text-2xl font-bold tracking-wider">Saj<span class="text-roseGold">Kavya</span></span>
                     </div>
                     <p class="text-gray-400 text-sm leading-relaxed">
-                        সাজকাব্য (SajKavya) বাংলাদেশের একটি বিশ্বস্ত লাক্সারি কসমেটিকস ও স্কিনকেয়ার ব্র্যান্ড। আমরা ১০০% অরিজিনাল এবং ত্বক-বান্ধব প্রিমিয়াম বিউটি পণ্য সরবরাহ করি।
+                        সাজকাব্য (SajKavya) বাংলাদেশের একটি ১০০% অনলাইন লাক্সারি কসমেটিকস ও স্কিনকেয়ার শপ। সারা দেশে হোম ডেলিভারির মাধ্যমে অরিজিনাল বিউটি পণ্য সরবরাহ করি।
                     </p>
                 </div>
 
@@ -205,16 +208,16 @@
                     <h3 class="text-base font-bold text-blushPink mb-4">যোগাযোগ করুন</h3>
                     <ul class="space-y-3 text-sm text-gray-400">
                         <li class="flex items-start gap-3">
-                            <i class="fa-solid fa-location-dot text-roseGold mt-1"></i>
-                            <span>বনানী, রোড ১১, ঢাকা-১২১৩, বাংলাদেশ</span>
+                            <i class="fa-solid fa-globe text-roseGold mt-1"></i>
+                            <span>১০০% অনলাইন শপ (সারা বাংলাদেশে হোম ডেলিভারি)</span>
                         </li>
                         <li class="flex items-center gap-3">
                             <i class="fa-solid fa-phone text-roseGold"></i>
-                            <span>+৮৮০ ১৭০০-০০০০০০</span>
+                            <span>01767392054</span>
                         </li>
                         <li class="flex items-center gap-3">
-                            <i class="fa-solid fa-envelope text-roseGold"></i>
-                            <span>support@sajkavya.com</span>
+                            <i class="fa-brands fa-whatsapp text-roseGold"></i>
+                            <span>WhatsApp: 01767392054</span>
                         </li>
                     </ul>
                 </div>
@@ -230,23 +233,19 @@
         </div>
     </footer>
 
-    <!-- Firebase & Application Logic -->
+    <!-- Application & Firebase Logic -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, collection, doc, addDoc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // =========================================================================
-        // ধাপ ১: আপনার নিজের তথ্য এখানে বসান (মালিকানা নেওয়ার জন্য)
+        // আপনার তথ্য এখানে সেট করা আছে:
         // =========================================================================
-        
-        // ১. আপনার ১১ ডিজিটের WhatsApp নম্বর দিন (88 সহ, যেমন: 8801712345678)
-        const ADMIN_WHATSAPP_NUMBER = "8801700000000"; 
-
-        // ২. আপনার অ্যাডমিন প্যানেলের পাসওয়ার্ড এখানে পরিবর্তন করতে পারেন
+        const ADMIN_WHATSAPP_NUMBER = "8801767392054";
         const ADMIN_SECRET_PASSWORD = "sajkavya2026";
 
-        // ৩. আপনার নিজের Firebase প্রজেক্টের কনফিগারেশন নিচে বসান (SETUP_GUIDE.md দেখুন)
+        // আপনার Firebase কনফিগ থাকলে নিচে বসাতে পারেন
         const MY_OWN_FIREBASE_CONFIG = {
             apiKey: "YOUR_API_KEY",
             authDomain: "YOUR_PROJECT.firebaseapp.com",
@@ -263,6 +262,7 @@
         let isFirebaseReady = false;
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'sajkavya-store';
 
+        // Initialize Firebase safely with try/catch
         try {
             let activeConfig = null;
             if (typeof __firebase_config !== 'undefined' && __firebase_config) {
@@ -278,30 +278,24 @@
                 isFirebaseReady = true;
             }
         } catch (error) {
-            console.warn("Firebase config not set yet, using local mode.", error);
+            console.warn("Firebase initialization skipped or failed:", error);
         }
 
-        // Starter Products
+        // Default starter products (includes BOGO offer item)
         const defaultProducts = [
             {
                 id: 'prod-1',
-                name: 'SajKavya Rose Gold Radiance Serum',
-                bnName: 'সাজকাব্য রোজ গোল্ড রেডিয়েন্স সিরাম',
+                name: 'SajKavya Rose Gold Radiance Serum (Buy 1 Get 1)',
+                bnName: 'সাজকাব্য রোজ গোল্ড রেডিয়েন্স সিরাম (Buy 1 Get 1)',
                 category: 'Skincare',
                 price: 1250,
                 originalPrice: 1650,
                 stock: 25,
-                badge: 'Best Seller',
+                badge: 'BOGO Offer',
                 isNew: false,
                 isBestSeller: true,
-                rating: 4.9,
-                reviewsCount: 142,
                 image: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=80',
-                gallery: [
-                    'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=80',
-                    'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=600&q=80'
-                ],
-                description: '২৪ ক্যারেট রোজ গোল্ড ফ্লেক্স এবং হায়ালুরোনিক অ্যাসিড সমৃদ্ধ এই প্রিমিয়াম সিরাম আপনার ত্বককে ভেতর থেকে উজ্জ্বল ও কোমল করে তোলে।'
+                description: '২৪ ক্যারেট রোজ গোল্ড ফ্লেক্স এবং হায়ালুরোনিক অ্যাসিড সমৃদ্ধ এই প্রিমিয়াম সিরাম আপনার ত্বককে উজ্জ্বল ও কোমল করে। বিশেষ Buy One Get One অফারে চলছে!'
             },
             {
                 id: 'prod-2',
@@ -314,10 +308,7 @@
                 badge: 'New Arrival',
                 isNew: true,
                 isBestSeller: true,
-                rating: 4.8,
-                reviewsCount: 98,
                 image: 'https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=600&q=80',
-                gallery: ['https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=600&q=80'],
                 description: 'দীর্ঘস্থায়ী ভেলভেট ম্যাট ফিনিশ যা ঠোঁটকে শুষ্ক হতে দেয় না। ভিটামিন ই সমৃদ্ধ এবং ১২ ঘণ্টা পর্যন্ত স্থায়ী।'
             },
             {
@@ -331,10 +322,7 @@
                 badge: 'Best Seller',
                 isNew: false,
                 isBestSeller: true,
-                rating: 4.9,
-                reviewsCount: 215,
                 image: 'https://images.unsplash.com/photo-1631214524020-7e18db9a8f92?auto=format&fit=crop&w=600&q=80',
-                gallery: ['https://images.unsplash.com/photo-1631214524020-7e18db9a8f92?auto=format&fit=crop&w=600&q=80'],
                 description: 'বাংলাদেশের আবহাওয়ার উপযোগী ওয়াটারপ্রুফ এবং সোয়েট-প্রুফ ফুল কভারেজ ফাউন্ডেশন।'
             },
             {
@@ -348,30 +336,48 @@
                 badge: 'New Arrival',
                 isNew: true,
                 isBestSeller: false,
-                rating: 4.7,
-                reviewsCount: 64,
                 image: 'https://images.unsplash.com/photo-1570194065650-d99fb4b8ccb0?auto=format&fit=crop&w=600&q=80',
-                gallery: ['https://images.unsplash.com/photo-1570194065650-d99fb4b8ccb0?auto=format&fit=crop&w=600&q=80'],
                 description: 'রাতের বেলা ত্বকের রিপেয়ার এবং ডিপ হাইড্রেশনের জন্য পদ্মফুলের নির্যাস সমৃদ্ধ নাইট মাস্ক।'
             }
         ];
 
+        // Load locally saved products & orders if Firebase is not active
+        function loadLocalData() {
+            try {
+                const savedProds = localStorage.getItem('sajkavya_products');
+                const savedOrders = localStorage.getItem('sajkavya_orders');
+                return {
+                    products: savedProds ? JSON.parse(savedProds) : [...defaultProducts],
+                    orders: savedOrders ? JSON.parse(savedOrders) : []
+                };
+            } catch (e) {
+                return { products: [...defaultProducts], orders: [] };
+            }
+        }
+
+        function saveLocalData() {
+            try {
+                localStorage.setItem('sajkavya_products', JSON.stringify(window.state.products));
+                localStorage.setItem('sajkavya_orders', JSON.stringify(window.state.orders));
+            } catch (e) {}
+        }
+
+        const initialData = loadLocalData();
+
+        // Central application state
         window.state = {
             currentView: 'home',
-            products: [...defaultProducts],
+            products: initialData.products,
             cart: [],
-            orders: [],
+            orders: initialData.orders,
             selectedProduct: null,
-            activeImageIndex: 0,
-            selectedQty: 1,
-            filters: { search: '', category: 'All', sort: 'default' },
+            filters: { search: '', category: 'All' },
             deliveryArea: 'inside_dhaka',
             lastConfirmedOrder: null,
-            isAdminAuthenticated: false,
-            adminTab: 'products',
-            editingProductId: null
+            isAdminAuthenticated: false
         };
 
+        // Initialize Firebase sync if ready
         async function initFirebaseSync() {
             if (!isFirebaseReady) return;
             try {
@@ -396,60 +402,35 @@
         function listenToProducts() {
             if (!db || !currentUser) return;
             const productsRef = collection(db, 'artifacts', appId, 'public', 'data', 'products');
-            onSnapshot(productsRef, (snapshot) => {
+            onSnapshot(productsRef, async (snapshot) => {
                 if (!snapshot.empty) {
                     const cloudProducts = [];
                     snapshot.forEach(docSnap => cloudProducts.push({ id: docSnap.id, ...docSnap.data() }));
                     window.state.products = cloudProducts;
+                    saveLocalData();
                     renderCurrentView();
                 } else {
-                    seedDefaultProducts();
+                    for (const prod of defaultProducts) {
+                        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', prod.id), prod);
+                    }
                 }
             });
-        }
-
-        async function seedDefaultProducts() {
-            if (!db || !currentUser) return;
-            for (const prod of defaultProducts) {
-                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'products', prod.id);
-                await setDoc(docRef, prod);
-            }
         }
 
         function listenToOrders() {
             if (!db || !currentUser) return;
             const ordersRef = collection(db, 'artifacts', appId, 'public', 'data', 'orders');
-            let isInitialLoad = true;
             onSnapshot(ordersRef, (snapshot) => {
                 const fetchedOrders = [];
                 snapshot.forEach(docSnap => fetchedOrders.push({ id: docSnap.id, ...docSnap.data() }));
                 fetchedOrders.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                
-                if (!isInitialLoad && fetchedOrders.length > window.state.orders.length) {
-                    playOrderAlertSound();
-                    showToast('🎉 নতুন একটি অর্ডার এসেছে! অ্যাডমিন প্যানেল চেক করুন।');
-                }
-                isInitialLoad = false;
                 window.state.orders = fetchedOrders;
+                saveLocalData();
                 if (window.state.currentView === 'admin') renderCurrentView();
             });
         }
 
-        function playOrderAlertSound() {
-            try {
-                const ctx = new (window.AudioContext || window.webkitAudioContext)();
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(880, ctx.currentTime);
-                gain.gain.setValueAtTime(0.2, ctx.currentTime);
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.start();
-                osc.stop(ctx.currentTime + 0.3);
-            } catch (e) {}
-        }
-
+        // Send formatted order details to WhatsApp
         window.sendOrderToAdminWhatsApp = function(order) {
             if (!order) return;
             const itemsText = (order.items || [])
@@ -470,16 +451,18 @@
                 `*ডেলিভারি চার্জ:* ৳${order.deliveryCharge}\n` +
                 `*সর্বমোট বিল (COD):* *৳${order.totalAmount}*`;
 
-            const encodedMsg = encodeURIComponent(message);
-            window.open(`https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${encodedMsg}`, '_blank');
+            window.open(`https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
         };
 
+        // Toast notification (never uses alert)
         window.showToast = function(message, isError = false) {
             const toast = document.getElementById('toastNotification');
             const msgEl = document.getElementById('toastMessage');
             const iconEl = document.getElementById('toastIcon');
             msgEl.textContent = message;
-            iconEl.className = isError ? 'fa-solid fa-circle-exclamation text-red-400 text-xl' : 'fa-solid fa-circle-check text-roseGold text-xl';
+            iconEl.className = isError
+                ? 'fa-solid fa-circle-exclamation text-red-400 text-xl'
+                : 'fa-solid fa-circle-check text-roseGold text-xl';
             toast.classList.remove('translate-y-24', 'opacity-0');
             setTimeout(() => toast.classList.add('translate-y-24', 'opacity-0'), 3000);
         };
@@ -503,8 +486,6 @@
             window.state.currentView = view;
             if (productId) {
                 window.state.selectedProduct = window.state.products.find(p => p.id === productId) || window.state.products[0];
-                window.state.activeImageIndex = 0;
-                window.state.selectedQty = 1;
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
             renderCurrentView();
@@ -517,23 +498,37 @@
 
         window.addToCart = function(productId, qty = 1, openDrawer = true) {
             const product = window.state.products.find(p => p.id === productId);
-            if (!product || product.stock <= 0) return;
+            if (!product || product.stock <= 0) return showToast('এই পণ্যটি বর্তমানে স্টকে নেই।', true);
 
             const existingItem = window.state.cart.find(item => item.id === productId);
             if (existingItem) {
-                if (existingItem.qty + qty > product.stock) return showToast(`সর্বোচ্চ ${product.stock}টি পণ্য অর্ডার করা যাবে।`, true);
+                if (existingItem.qty + qty > product.stock) {
+                    return showToast(`সর্বোচ্চ ${product.stock}টি পণ্য অর্ডার করা যাবে।`, true);
+                }
                 existingItem.qty += qty;
             } else {
-                window.state.cart.push({ id: product.id, name: product.name, bnName: product.bnName, price: product.price, image: product.image, stock: product.stock, qty });
+                window.state.cart.push({
+                    id: product.id,
+                    name: product.name,
+                    bnName: product.bnName,
+                    price: product.price,
+                    image: product.image,
+                    stock: product.stock,
+                    qty
+                });
             }
 
             updateCartBadge();
             showToast(`"${product.bnName}" ব্যাগে যোগ হয়েছে!`);
-            if (openDrawer && document.getElementById('cartDrawer').classList.contains('translate-x-full')) toggleCartDrawer();
+            if (openDrawer && document.getElementById('cartDrawer').classList.contains('translate-x-full')) {
+                toggleCartDrawer();
+            }
         };
 
         window.buyNow = function(productId, qty = 1) {
-            if (!window.state.cart.find(item => item.id === productId)) addToCart(productId, qty, false);
+            if (!window.state.cart.find(item => item.id === productId)) {
+                addToCart(productId, qty, false);
+            }
             navigateTo('checkout');
         };
 
@@ -572,7 +567,7 @@
             }
             container.innerHTML = window.state.cart.map(item => `
                 <div class="flex gap-4 p-3 rounded-2xl border border-blushPink bg-white items-center">
-                    <img src="${item.image}" class="w-16 h-16 rounded-xl object-cover">
+                    <img src="${item.image}" alt="${item.bnName}" class="w-16 h-16 rounded-xl object-cover bg-softPink">
                     <div class="flex-grow min-w-0">
                         <h4 class="font-bold text-sm truncate">${item.bnName}</h4>
                         <p class="text-roseGold font-bold text-sm">৳ ${item.price}</p>
@@ -582,7 +577,7 @@
                                 <span class="px-2 text-xs font-bold">${item.qty}</span>
                                 <button onclick="updateCartQty('${item.id}', 1)" class="px-2.5 py-0.5 font-bold">+</button>
                             </div>
-                            <button onclick="removeFromCart('${item.id}')" class="text-xs text-red-500 ml-auto"><i class="fa-solid fa-trash"></i></button>
+                            <button onclick="removeFromCart('${item.id}')" class="text-xs text-red-500 ml-auto" title="মুছুন"><i class="fa-solid fa-trash"></i></button>
                         </div>
                     </div>
                 </div>
@@ -595,12 +590,25 @@
             navigateTo('checkout');
         };
 
+        function getFilteredProducts() {
+            const { search, category } = window.state.filters;
+            return window.state.products.filter(p => {
+                const matchesCat = category === 'All' || p.category === category;
+                const q = (search || '').trim().toLowerCase();
+                const matchesSearch = !q ||
+                    (p.bnName || '').toLowerCase().includes(q) ||
+                    (p.name || '').toLowerCase().includes(q) ||
+                    (p.category || '').toLowerCase().includes(q);
+                return matchesCat && matchesSearch;
+            });
+        }
+
         function createProductCardHTML(product) {
             const isOutOfStock = product.stock <= 0;
             return `
                 <div class="group bg-white rounded-2xl border border-blushPink/80 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between relative">
                     <div onclick="navigateTo('product', '${product.id}')" class="cursor-pointer relative overflow-hidden bg-softPink aspect-square">
-                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <img src="${product.image}" alt="${product.bnName}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     </div>
                     <div class="p-4 flex-grow flex flex-col justify-between space-y-3">
                         <div>
@@ -630,13 +638,13 @@
                         <section class="soft-pink-gradient py-12 md:py-20">
                             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
                                 <div class="space-y-6 text-center lg:text-left">
-                                    <span class="inline-block px-4 py-1.5 rounded-full bg-white text-roseGold text-xs font-bold shadow-xs">✨ প্রিমিয়াম বিউটি ও স্কিনকেয়ার</span>
+                                    <span class="inline-block px-4 py-1.5 rounded-full bg-white text-roseGold text-xs font-bold shadow-xs">🔥 Buy One Get One (BOGO) অফার চলছে!</span>
                                     <h1 class="font-luxury text-4xl sm:text-6xl font-bold text-luxuryBlack leading-tight">আপনার সৌন্দর্যের <br><span class="text-roseGold italic">রাজকীয় কাব্য</span> হোক সাজকাব্য</h1>
-                                    <p class="text-gray-600 text-base sm:text-lg max-w-xl mx-auto lg:mx-0">১০০% অথেনটিক এবং লাক্সারি কসমেটিকস। ঘরে বসেই অর্ডার করুন ক্যাশ অন ডেলিভারিতে।</p>
+                                    <p class="text-gray-600 text-base sm:text-lg max-w-xl mx-auto lg:mx-0">১০০% অথেনটিক অনলাইন বিউটি ও স্কিনকেয়ার শপ। সারা বাংলাদেশে হোম ডেলিভারি ও ক্যাশ অন ডেলিভারি সুবিধা।</p>
                                     <button onclick="navigateTo('shop')" class="px-8 py-4 rounded-full rose-gradient text-white font-bold shadow-lg hover:scale-105 transition">কালেকশন দেখুন →</button>
                                 </div>
                                 <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/3]">
-                                    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=80" class="w-full h-full object-cover">
+                                    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=80" alt="SajKavya Cosmetics" class="w-full h-full object-cover">
                                 </div>
                             </div>
                         </section>
@@ -649,11 +657,21 @@
                     </div>
                 `;
             } else if (window.state.currentView === 'shop') {
+                const filtered = getFilteredProducts();
+                const categories = ['All', 'Skincare', 'Makeup', 'Lip Care', 'Fragrance'];
                 container.innerHTML = `
-                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 fade-in">
-                        <h1 class="font-luxury text-3xl sm:text-4xl font-bold mb-6">সকল কসমেটিকস পণ্য</h1>
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 fade-in space-y-6">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <h1 class="font-luxury text-3xl sm:text-4xl font-bold">সকল কসমেটিকস পণ্য</h1>
+                            <input id="searchInput" type="text" value="${window.state.filters.search}" oninput="window.state.filters.search = this.value; renderCurrentView();" placeholder="পণ্য খুঁজুন..." class="w-full md:w-72 px-4 py-2.5 rounded-xl border border-blushPink text-sm focus:outline-none focus:border-roseGold">
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            ${categories.map(cat => `
+                                <button onclick="window.state.filters.category='${cat}'; renderCurrentView();" class="px-4 py-2 rounded-full text-xs font-bold transition ${window.state.filters.category === cat ? 'rose-gradient text-white shadow' : 'bg-softPink text-luxuryBlack hover:bg-blushPink'}">${cat}</button>
+                            `).join('')}
+                        </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                            ${window.state.products.map(p => createProductCardHTML(p)).join('')}
+                            ${filtered.length ? filtered.map(p => createProductCardHTML(p)).join('') : '<p class="col-span-full text-center py-12 text-gray-500">কোনো পণ্য পাওয়া যায়নি।</p>'}
                         </div>
                     </div>
                 `;
@@ -663,12 +681,12 @@
                     <div class="max-w-5xl mx-auto px-4 py-10 fade-in">
                         <button onclick="navigateTo('shop')" class="text-sm text-roseGold font-bold mb-6">← ফিরে যান</button>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 bg-white p-6 rounded-3xl border border-blushPink">
-                            <img src="${p.image}" class="w-full aspect-square object-cover rounded-2xl">
+                            <img src="${p.image}" alt="${p.bnName}" class="w-full aspect-square object-cover rounded-2xl bg-softPink">
                             <div class="space-y-4">
                                 <span class="px-3 py-1 rounded-full bg-softPink text-roseGold text-xs font-bold">${p.category}</span>
                                 <h1 class="font-luxury text-3xl font-bold">${p.bnName}</h1>
                                 <p class="text-2xl font-extrabold text-roseGold">৳ ${p.price}</p>
-                                <p class="text-gray-600 text-sm">${p.description}</p>
+                                <p class="text-gray-600 text-sm leading-relaxed">${p.description}</p>
                                 <div class="flex gap-3 pt-4">
                                     <button onclick="addToCart('${p.id}', 1)" class="flex-1 py-3.5 rounded-xl border-2 border-roseGold text-roseGold font-bold">ব্যাগে নিন</button>
                                     <button onclick="buyNow('${p.id}', 1)" class="flex-1 py-3.5 rounded-xl rose-gradient text-white font-bold">অর্ডার করুন</button>
@@ -721,9 +739,9 @@
                     </div>
                 `;
             } else if (window.state.currentView === 'about') {
-                container.innerHTML = `<div class="max-w-4xl mx-auto px-4 py-16 text-center space-y-4"><h1 class="font-luxury text-4xl font-bold">SajKavya (সাজকাব্য) সম্পর্কে</h1><p class="text-gray-600">সাজকাব্য বাংলাদেশের একটি প্রিমিয়াম কসমেটিকস ও স্কিনকেয়ার ব্র্যান্ড।</p></div>`;
+                container.innerHTML = `<div class="max-w-4xl mx-auto px-4 py-16 text-center space-y-4"><h1 class="font-luxury text-4xl font-bold">SajKavya (সাজকাব্য) সম্পর্কে</h1><p class="text-gray-600">সাজকাব্য একটি ১০০% অনলাইন কসমেটিকস ও স্কিনকেয়ার ব্র্যান্ড—সারা দেশে হোম ডেলিভারির মাধ্যমে আমরা সেরা পণ্য পৌঁছে দিই।</p></div>`;
             } else if (window.state.currentView === 'contact') {
-                container.innerHTML = `<div class="max-w-4xl mx-auto px-4 py-16 text-center space-y-4"><h1 class="font-luxury text-4xl font-bold">যোগাযোগ করুন</h1><p class="text-gray-600">ফোন: +৮৮০ ১৭০০-০০০০০০ | ইমেইল: support@sajkavya.com</p></div>`;
+                container.innerHTML = `<div class="max-w-4xl mx-auto px-4 py-16 text-center space-y-4"><h1 class="font-luxury text-4xl font-bold">যোগাযোগ করুন</h1><p class="text-gray-600">আমাদের কোনো ফিজিক্যাল দোকান নেই—এটি সম্পূর্ণ অনলাইন শপ।<br>WhatsApp / ফোন: <strong>01767392054</strong></p></div>`;
             } else if (window.state.currentView === 'admin') {
                 renderAdminPanel(container);
             }
@@ -731,36 +749,42 @@
 
         window.submitOrder = async function(e) {
             e.preventDefault();
-            const f = e.target;
-            const subtotal = getCartSubtotal();
-            const deliveryCharge = subtotal >= 2000 ? 0 : (window.state.deliveryArea === 'inside_dhaka' ? 70 : 130);
-            const newOrder = {
-                orderNumber: 'SK-' + Math.floor(100000 + Math.random() * 900000),
-                customerName: f.customerName.value.trim(),
-                phone: f.phone.value.trim(),
-                district: f.district.value.trim(),
-                address: f.address.value.trim(),
-                note: f.note.value.trim(),
-                deliveryArea: window.state.deliveryArea === 'inside_dhaka' ? 'Inside Dhaka' : 'Outside Dhaka',
-                items: window.state.cart.map(i => ({ id: i.id, name: i.bnName, price: i.price, qty: i.qty })),
-                subtotal,
-                deliveryCharge,
-                totalAmount: subtotal + deliveryCharge,
-                status: 'Pending',
-                createdAt: Date.now(),
-                orderDate: new Date().toLocaleString('bn-BD')
-            };
+            try {
+                const f = e.target;
+                const subtotal = getCartSubtotal();
+                const deliveryCharge = subtotal >= 2000 ? 0 : (window.state.deliveryArea === 'inside_dhaka' ? 70 : 130);
+                const newOrder = {
+                    orderNumber: 'SK-' + Math.floor(100000 + Math.random() * 900000),
+                    customerName: f.customerName.value.trim(),
+                    phone: f.phone.value.trim(),
+                    district: f.district.value.trim(),
+                    address: f.address.value.trim(),
+                    note: f.note.value.trim(),
+                    deliveryArea: window.state.deliveryArea === 'inside_dhaka' ? 'Inside Dhaka' : 'Outside Dhaka',
+                    items: window.state.cart.map(i => ({ id: i.id, name: i.bnName, price: i.price, qty: i.qty })),
+                    subtotal,
+                    deliveryCharge,
+                    totalAmount: subtotal + deliveryCharge,
+                    status: 'Pending',
+                    createdAt: Date.now()
+                };
 
-            if (isFirebaseReady && db && currentUser) {
-                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'orders'), newOrder);
-            } else {
-                window.state.orders.unshift({ id: newOrder.orderNumber, ...newOrder });
+                if (isFirebaseReady && db && currentUser) {
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'orders'), newOrder);
+                } else {
+                    window.state.orders.unshift({ id: newOrder.orderNumber, ...newOrder });
+                    saveLocalData();
+                }
+
+                window.state.lastConfirmedOrder = newOrder;
+                window.state.cart = [];
+                updateCartBadge();
+                navigateTo('confirmation');
+                setTimeout(() => window.sendOrderToAdminWhatsApp(newOrder), 600);
+            } catch (err) {
+                console.error("Order error:", err);
+                showToast('অর্ডার সম্পন্ন করতে সমস্যা হয়েছে।', true);
             }
-            window.state.lastConfirmedOrder = newOrder;
-            window.state.cart = [];
-            updateCartBadge();
-            navigateTo('confirmation');
-            setTimeout(() => window.sendOrderToAdminWhatsApp(newOrder), 800);
         };
 
         window.loginAdmin = function(e) {
@@ -775,39 +799,108 @@
 
         window.saveAdminProduct = async function(e) {
             e.preventDefault();
-            const f = e.target;
-            const newId = 'prod-' + Date.now();
-            const prod = {
-                id: newId,
-                bnName: f.bnName.value.trim(),
-                name: f.name.value.trim(),
-                category: f.category.value,
-                price: Number(f.price.value),
-                originalPrice: Number(f.originalPrice.value) || Number(f.price.value),
-                stock: Number(f.stock.value),
-                image: f.image.value.trim(),
-                description: f.description.value.trim(),
-                isBestSeller: true,
-                isNew: true
-            };
-            if (isFirebaseReady && db && currentUser) {
-                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', newId), prod);
-            } else {
-                window.state.products.unshift(prod);
+            try {
+                const f = e.target;
+                const imageVal = (f.image.value || '').trim();
+                if (!imageVal) {
+                    return showToast('অনুগ্রহ করে গ্যালারি থেকে একটি ছবি সিলেক্ট করুন।', true);
+                }
+
+                const newId = 'prod-' + Date.now();
+                const prod = {
+                    id: newId,
+                    bnName: f.bnName.value.trim(),
+                    name: f.name.value.trim(),
+                    category: f.category.value,
+                    price: Number(f.price.value),
+                    originalPrice: Number(f.originalPrice.value) || Number(f.price.value),
+                    stock: Number(f.stock.value),
+                    image: imageVal,
+                    description: f.description.value.trim()
+                };
+
+                if (isFirebaseReady && db && currentUser) {
+                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', newId), prod);
+                } else {
+                    window.state.products.unshift(prod);
+                    saveLocalData();
+                }
+
+                showToast('নতুন পণ্য যুক্ত হয়েছে!');
+                f.reset();
+                const previewEl = document.getElementById('adminImagePreview');
+                if (previewEl) {
+                    previewEl.src = '';
+                    previewEl.classList.add('hidden');
+                }
+                renderCurrentView();
+            } catch (err) {
+                console.error("Save product error:", err);
+                showToast('পণ্য সেভ করতে সমস্যা হয়েছে।', true);
             }
-            showToast('নতুন পণ্য যুক্ত হয়েছে!');
-            f.reset();
-            renderCurrentView();
+        };
+
+        // Compress image from gallery/file input so it loads fast and saves cleanly
+        window.handleGalleryImageUpload = function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            showToast('ছবি প্রসেস হচ্ছে...');
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 650;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > height) {
+                        if (width > maxDim) {
+                            height = Math.round((height * maxDim) / width);
+                            width = maxDim;
+                        }
+                    } else {
+                        if (height > maxDim) {
+                            width = Math.round((width * maxDim) / height);
+                            height = maxDim;
+                        }
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+                    const urlInput = document.getElementById('adminProductImageInput');
+                    const previewEl = document.getElementById('adminImagePreview');
+                    if (urlInput) urlInput.value = compressedDataUrl;
+                    if (previewEl) {
+                        previewEl.src = compressedDataUrl;
+                        previewEl.classList.remove('hidden');
+                    }
+                    showToast('✅ ছবি রেডি হয়েছে!');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
         };
 
         window.deleteAdminProduct = async function(id) {
-            if (isFirebaseReady && db && currentUser) {
-                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', id));
-            } else {
-                window.state.products = window.state.products.filter(p => p.id !== id);
+            try {
+                if (isFirebaseReady && db && currentUser) {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', id));
+                } else {
+                    window.state.products = window.state.products.filter(p => p.id !== id);
+                    saveLocalData();
+                }
+                showToast('পণ্য ডিলিট হয়েছে।');
+                renderCurrentView();
+            } catch (err) {
+                console.error("Delete product error:", err);
+                showToast('ডিলিট করতে সমস্যা হয়েছে।', true);
             }
-            showToast('পণ্য ডিলিট হয়েছে।');
-            renderCurrentView();
         };
 
         function renderAdminPanel(container) {
@@ -834,7 +927,7 @@
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                         <form onsubmit="saveAdminProduct(event)" class="bg-white p-6 rounded-3xl border border-blushPink space-y-3">
                             <h2 class="font-bold text-lg">➕ নতুন পণ্য যোগ করুন</h2>
-                            <input type="text" name="bnName" required placeholder="পণ্যের বাংলা নাম" class="w-full px-3 py-2 border rounded-xl text-sm">
+                            <input type="text" name="bnName" required placeholder="পণ্যের বাংলা নাম (যেমন: সিরাম - Buy 1 Get 1)" class="w-full px-3 py-2 border rounded-xl text-sm">
                             <input type="text" name="name" required placeholder="পণ্যের ইংরেজি নাম" class="w-full px-3 py-2 border rounded-xl text-sm">
                             <select name="category" class="w-full px-3 py-2 border rounded-xl text-sm">
                                 <option value="Skincare">Skincare</option>
@@ -847,7 +940,12 @@
                                 <input type="number" name="originalPrice" placeholder="আগের দাম" class="px-3 py-2 border rounded-xl text-sm">
                                 <input type="number" name="stock" required value="20" placeholder="স্টক" class="px-3 py-2 border rounded-xl text-sm">
                             </div>
-                            <input type="url" name="image" required placeholder="ছবির লিংক (URL)" class="w-full px-3 py-2 border rounded-xl text-sm">
+                            <div class="p-3 bg-softPink/70 rounded-2xl border border-dashed border-roseGold space-y-2">
+                                <label class="block text-xs font-bold text-roseGold">📸 ফোনের গ্যালারি থেকে সরাসরি ছবি দিন:</label>
+                                <input type="file" accept="image/*" onchange="handleGalleryImageUpload(event)" class="w-full text-xs text-gray-600 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-roseGold file:text-white hover:file:opacity-90 cursor-pointer">
+                                <img id="adminImagePreview" src="" alt="Preview" class="hidden w-24 h-24 object-cover rounded-xl border border-blushPink shadow-xs">
+                                <input type="text" id="adminProductImageInput" name="image" required placeholder="অথবা ছবির লিংক (URL) দিন..." class="w-full px-3 py-2 border rounded-xl text-xs bg-white">
+                            </div>
                             <textarea name="description" required placeholder="পণ্যের বিবরণ" class="w-full px-3 py-2 border rounded-xl text-sm"></textarea>
                             <button type="submit" class="w-full py-3 rounded-xl rose-gradient text-white font-bold">পণ্য সেভ করুন</button>
                         </form>
@@ -868,6 +966,24 @@
                             </div>
                         </div>
                     </div>
+
+                    <div class="bg-white p-6 rounded-3xl border border-blushPink space-y-3">
+                        <h2 class="font-bold text-lg">🛍️ বর্তমান পণ্যসমূহ (${window.state.products.length}টি)</h2>
+                        <div class="divide-y">
+                            ${window.state.products.map(p => `
+                                <div class="py-3 flex items-center justify-between gap-4">
+                                    <div class="flex items-center gap-3 min-w-0">
+                                        <img src="${p.image}" alt="${p.bnName}" class="w-12 h-12 rounded-xl object-cover bg-softPink">
+                                        <div class="min-w-0">
+                                            <p class="font-bold text-sm truncate">${p.bnName}</p>
+                                            <p class="text-xs text-roseGold font-semibold">৳ ${p.price} • স্টক: ${p.stock}</p>
+                                        </div>
+                                    </div>
+                                    <button onclick="deleteAdminProduct('${p.id}')" class="px-3 py-1.5 rounded-lg bg-red-50 text-red-600 text-xs font-bold hover:bg-red-100">ডিলিট</button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
                 </div>
             `;
         }
@@ -880,3 +996,4 @@
     </script>
 </body>
 </html>
+```
