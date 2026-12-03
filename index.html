@@ -33,7 +33,7 @@
     .hero p {
       font-size: 16px;
       opacity: 0.95;
-      margin-bottom: 20px;
+      margin-bottom: 12px;
     }
 
     .nav-btns {
@@ -41,6 +41,7 @@
       justify-content: center;
       gap: 12px;
       flex-wrap: wrap;
+      margin-top: 16px;
     }
 
     .nav-btn {
@@ -60,9 +61,16 @@
       padding: 0 16px;
     }
 
+    .section-title {
+      font-size: 20px;
+      color: #880e4f;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
     .products-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 16px;
     }
 
@@ -71,22 +79,20 @@
       border-radius: 8px;
       overflow: hidden;
       border: 1px solid #f0dbe2;
-      transition: transform 0.2s ease;
-    }
-
-    .product-card:hover {
-      transform: translateY(-4px);
     }
 
     .product-img {
       width: 100%;
-      height: 200px;
+      height: 180px;
       background-color: #f8e6ec;
       display: flex;
       align-items: center;
       justify-content: center;
       color: #880e4f;
       font-weight: bold;
+      font-size: 18px;
+      padding: 12px;
+      text-align: center;
     }
 
     .product-info {
@@ -109,17 +115,11 @@
       margin-bottom: 8px;
     }
 
-    .price-container {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
     .current-price {
       font-size: 18px;
       font-weight: bold;
       color: #880e4f;
+      margin-bottom: 12px;
     }
 
     .btn-order {
@@ -135,5 +135,207 @@
       cursor: pointer;
     }
 
-    .btn-order:hover {
-      background-color: #6a
+    .admin-box {
+      display: none;
+      margin-top: 24px;
+      background: #ffffff;
+      border: 1px solid #e0c2cd;
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .admin-box h3 {
+      color: #880e4f;
+      margin-bottom: 12px;
+    }
+
+    .admin-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .admin-row input {
+      flex: 1;
+      min-width: 160px;
+      padding: 8px 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-content {
+      background: #ffffff;
+      width: 100%;
+      max-width: 380px;
+      padding: 20px;
+      border-radius: 8px;
+      position: relative;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      font-size: 22px;
+      cursor: pointer;
+      color: #333;
+    }
+
+    .modal-content h3 {
+      margin-bottom: 12px;
+      color: #880e4f;
+    }
+
+    .modal-content input {
+      width: 100%;
+      padding: 9px 10px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <h1>SajKavya - সাজকাব্য</h1>
+    <p>আপনার সৌন্দর্যের বিশ্বস্ত ঠিকানা</p>
+    <p>সেরা বিউটি প্রোডাক্ট এখন সরাসরি অর্ডার করুন</p>
+    <div class="nav-btns">
+      <button class="nav-btn" type="button" onclick="showShop()">শপ (প্রোডাক্ট)</button>
+      <button class="nav-btn" type="button" onclick="toggleAdmin()">অ্যাডমিন প্যানেল</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2 class="section-title">আমাদের কালেকশন</h2>
+
+    <section id="shopSection" class="products-grid">
+      <div class="product-card">
+        <div class="product-img">রিলিফ ফেস ক্রিম</div>
+        <div class="product-info">
+          <span class="tag">বেস্ট সেলার</span>
+          <div class="product-name">রিলিফ ফেস ক্রিম</div>
+          <div class="current-price">৳১২৫০</div>
+          <button class="btn-order" type="button" onclick="openOrder('রিলিফ ফেস ক্রিম - ৳১২৫০')">অর্ডার করুন</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">পিউরিফাইং ফেস ওয়াশ</div>
+        <div class="product-info">
+          <span class="tag">স্কিনকেয়ার</span>
+          <div class="product-name">পিউরিফাইং ফেস ওয়াশ</div>
+          <div class="current-price">৳৬৫০</div>
+          <button class="btn-order" type="button" onclick="openOrder('পিউরিফাইং ফেস ওয়াশ - ৳৬৫০')">অর্ডার করুন</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">ভেলভেট ম্যাট লিপস্টিক</div>
+        <div class="product-info">
+          <span class="tag">নতুন</span>
+          <div class="product-name">ভেলভেট ম্যাট লিপস্টিক</div>
+          <div class="current-price">৳৪৮০</div>
+          <button class="btn-order" type="button" onclick="openOrder('ভেলভেট ম্যাট লিপস্টিক - ৳৪৮০')">অর্ডার করুন</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="adminSection" class="admin-box">
+      <h3>নতুন প্রোডাক্ট যোগ করুন</h3>
+      <div class="admin-row">
+        <input type="text" id="newName" placeholder="প্রোডাক্টের নাম">
+        <input type="text" id="newPrice" placeholder="দাম (যেমন: ৳৮৫০)">
+        <button class="nav-btn" style="background:#880e4f;color:#fff;" type="button" onclick="addProduct()">যোগ করুন</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="orderModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeModal()">&times;</span>
+      <h3>অর্ডার কনফার্ম করুন</h3>
+      <p id="selectedProductText" style="margin-bottom:10px;font-weight:bold;"></p>
+      <input type="text" id="customerName" placeholder="আপনার নাম">
+      <input type="tel" id="customerPhone" placeholder="মোবাইল নম্বর">
+      <input type="text" id="customerAddress" placeholder="সম্পূর্ণ ঠিকানা">
+      <button class="btn-order" type="button" onclick="submitOrder()">অর্ডার নিশ্চিত করুন</button>
+    </div>
+  </div>
+
+  <script>
+    function showShop() {
+      document.getElementById("shopSection").style.display = "grid";
+      document.getElementById("adminSection").style.display = "none";
+    }
+
+    function toggleAdmin() {
+      var admin = document.getElementById("adminSection");
+      admin.style.display = admin.style.display === "block" ? "none" : "block";
+    }
+
+    function addProduct() {
+      var name = document.getElementById("newName").value.trim();
+      var price = document.getElementById("newPrice").value.trim();
+      if (!name || !price) {
+        alert("প্রোডাক্টের নাম এবং দাম লিখুন।");
+        return;
+      }
+
+      var grid = document.getElementById("shopSection");
+      var card = document.createElement("div");
+      card.className = "product-card";
+      card.innerHTML =
+        '<div class="product-img">' + name + '</div>' +
+        '<div class="product-info">' +
+        '<span class="tag">নতুন</span>' +
+        '<div class="product-name">' + name + '</div>' +
+        '<div class="current-price">' + price + '</div>' +
+        '<button class="btn-order" type="button" onclick="openOrder(\'' + name + ' - ' + price + '\')">অর্ডার করুন</button>' +
+        '</div>';
+      grid.appendChild(card);
+
+      document.getElementById("newName").value = "";
+      document.getElementById("newPrice").value = "";
+      showShop();
+    }
+
+    function openOrder(productTitle) {
+      document.getElementById("selectedProductText").textContent = productTitle;
+      document.getElementById("orderModal").style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("orderModal").style.display = "none";
+    }
+
+    function submitOrder() {
+      var name = document.getElementById("customerName").value.trim();
+      var phone = document.getElementById("customerPhone").value.trim();
+      var address = document.getElementById("customerAddress").value.trim();
+
+      if (!name || !phone || !address) {
+        alert("নাম, মোবাইল নম্বর এবং ঠিকানা পূরণ করুন।");
+        return;
+      }
+
+      alert("ধন্যবাদ " + name + "! আপনার অর্ডারটি গ্রহণ করা হয়েছে।");
+      document.getElementById("customerName").value = "";
+      document.getElementById("customerPhone").value = "";
+      document.getElementById("customerAddress").value = "";
+      closeModal();
+    }
+  </script>
+</body>
+</html>
